@@ -77,7 +77,9 @@
 
   new THREE.GLTFLoader().load('assets/car.glb', function(gltf){
     var car = gltf.scene;
+    var drop = [];
     car.traverse(function(o){
+      if(o.name && /fabric|cloth|backdrop|ground|floor/i.test(o.name)){ drop.push(o); return; }
       if(!o.isMesh||!o.material) return;
       var mats = Array.isArray(o.material)?o.material:[o.material];
       for(var i=0;i<mats.length;i++){
@@ -90,6 +92,7 @@
       }
       o.frustumCulled=false;
     });
+    drop.forEach(function(o){ if(o.parent) o.parent.remove(o); });
     var box=new THREE.Box3().setFromObject(car), size=new THREE.Vector3();
     box.getSize(size);
     car.scale.multiplyScalar(0.95/(Math.max(size.x,size.z)||1));

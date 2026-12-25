@@ -101,7 +101,13 @@
     loader.load(MODEL_URL, function (gltf) {
       var car = gltf.scene;
 
+      /* the sample asset ships the cloth the toy was photographed on;
+         in AR the counter is the surface, so drop it */
+      var backdrop = /fabric|cloth|backdrop|ground|floor/i;
+      var drop = [];
+
       car.traverse(function (o) {
+        if (o.name && backdrop.test(o.name)) { drop.push(o); return; }
         if (!o.isMesh || !o.material) return;
         var mats = Array.isArray(o.material) ? o.material : [o.material];
         for (var i = 0; i < mats.length; i++) {
@@ -120,6 +126,8 @@
         }
         o.frustumCulled = false;
       });
+
+      drop.forEach(function (o) { if (o.parent) o.parent.remove(o); });
 
       /* fit the car to the marker: longest side ~0.95 of a marker edge,
          centred, sitting on the marker plane */
