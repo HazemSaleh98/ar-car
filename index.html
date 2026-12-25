@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>عربية على الترابيزة · ديمو AR</title>
+<style>
+  :root{
+    --bg:#0b0d10; --fg:#f5f7fa; --muted:#98a3b3;
+    --accent:#3ddc97; --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{
+    margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;
+    -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent;
+  }
+  video{position:fixed !important;top:0 !important;left:0 !important;z-index:1;background:#000}
+  canvas.webgl{position:fixed !important;top:0;left:0;z-index:2;pointer-events:none}
+
+  .overlay{
+    position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center;
+    padding:22px; background:radial-gradient(120% 90% at 50% 0%,#151a21 0%,#0b0d10 60%,#070809 100%);
+  }
+  .overlay.hidden{display:none}
+  .card{
+    width:100%; max-width:430px; background:rgba(255,255,255,.045);
+    border:1px solid var(--line); border-radius:22px; padding:24px 22px 20px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45); backdrop-filter:blur(14px);
+  }
+  .kicker{
+    font-size:12px; letter-spacing:.12em; color:var(--accent);
+    text-transform:uppercase; margin-bottom:10px;
+  }
+  h1{font-size:27px; line-height:1.25; margin:0 0 10px; font-weight:700}
+  .lede{margin:0 0 18px; font-size:15px; line-height:1.75; color:#cfd6e0}
+  .steps{list-style:none; margin:0 0 20px; padding:0; display:grid; gap:10px}
+  .steps li{display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.6; color:#c6cedb}
+  .steps span{
+    flex:0 0 22px; height:22px; border-radius:50%; display:grid; place-items:center;
+    font-size:12px; font-weight:700; color:#06120d; background:var(--accent); margin-top:1px;
+  }
+  button.primary, a.primary{
+    display:block; width:100%; text-align:center; text-decoration:none;
+    background:var(--accent); color:#06120d; font-weight:700; font-size:17px;
+    border:0; border-radius:14px; padding:16px; cursor:pointer; font-family:inherit;
+  }
+  button.primary:active, a.primary:active{transform:scale(.99)}
+  button.ghost{
+    display:block; width:100%; margin-top:10px; background:transparent; color:var(--fg);
+    border:1px solid var(--line); border-radius:14px; padding:14px; font-size:15px;
+    cursor:pointer; font-family:inherit;
+  }
+  .links{display:flex; gap:14px; justify-content:center; margin-top:16px; flex-wrap:wrap}
+  .links a{color:var(--muted); font-size:13px; text-decoration:none; border-bottom:1px solid transparent}
+  .links a:active{color:var(--fg)}
+
+  .hint{
+    position:fixed; z-index:6; left:50%; transform:translateX(-50%); bottom:calc(26px + env(safe-area-inset-bottom));
+    background:rgba(8,10,13,.72); border:1px solid var(--line); color:#e8edf4;
+    padding:11px 18px; border-radius:999px; font-size:14px; backdrop-filter:blur(8px);
+    transition:opacity .35s ease, transform .35s ease; white-space:nowrap;
+  }
+  .hint.gone{opacity:0; transform:translateX(-50%) translateY(8px); pointer-events:none}
+  .status{
+    position:fixed; z-index:6; top:calc(14px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%);
+    font-size:13px; color:#dfe6ef; background:rgba(8,10,13,.6); padding:7px 14px; border-radius:999px;
+    border:1px solid var(--line); backdrop-filter:blur(8px); white-space:nowrap;
+  }
+  .status:empty{display:none}
+  #error-text{font-size:15px; line-height:1.75; color:#cfd6e0; margin:0 0 18px}
+</style>
+</head>
+<body>
+
+<div id="landing" class="overlay">
+  <div class="card">
+    <div class="kicker">ديمو · واقع معزز</div>
+    <h1>عربية على الترابيزة</h1>
+    <p class="lede">افتح الكاميرا ووجّهها على العلامة: العربية هتظهر واقفة على السطح اللي قدامك، وهتفضل ثابتة في مكانها وانت بتحرك الموبايل حوالين المكان.</p>
+    <ol class="steps">
+      <li><span>١</span> اطبع العلامة، أو افتحها على شاشة تانية جنبك.</li>
+      <li><span>٢</span> دوس «افتح الكاميرا» واسمح للمتصفح بالكاميرا.</li>
+      <li><span>٣</span> قرّب الموبايل من العلامة وخليها كاملة جوه الصورة.</li>
+    </ol>
+    <button id="start" class="primary">افتح الكاميرا</button>
+    <div class="links">
+      <a href="marker.html">العلامة للطباعة</a>
+      <a href="model.html">شوف العربية من غير كاميرا</a>
+    </div>
+  </div>
+</div>
+
+<div id="hint" class="hint gone">وجّه الكاميرا على العلامة</div>
+<div id="status" class="status"></div>
+
+<div id="error" class="overlay hidden">
+  <div class="card">
+    <div class="kicker">الكاميرا مش راضية تفتح</div>
+    <p id="error-text"></p>
+    <a class="primary" href="model.html">شوف العربية من غير كاميرا</a>
+    <button id="retry" class="ghost">جرّب تاني</button>
+  </div>
+</div>
+
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/GLTFLoader.js"></script>
+<script src="assets/vendor/ar-threex.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

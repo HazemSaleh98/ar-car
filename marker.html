@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العلامة · عربية على الترابيزة</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#f4f5f7;color:#12161c;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
+  .bar{
+    position:sticky; top:0; z-index:5; background:#12161c; color:#f4f6f8;
+    padding:14px 18px; display:flex; gap:14px; align-items:center; justify-content:space-between;
+  }
+  .bar p{margin:0; font-size:13px; line-height:1.6; color:#c8d0db}
+  .bar a{color:#3ddc97; text-decoration:none; font-size:13px; white-space:nowrap}
+  .bar button{
+    background:#3ddc97; color:#06120d; border:0; border-radius:10px; padding:10px 16px;
+    font-weight:700; font-size:14px; font-family:inherit; cursor:pointer; white-space:nowrap;
+  }
+  .sheet{display:flex; flex-direction:column; align-items:center; padding:34px 18px 60px}
+  .marker{width:min(78vw,320px); height:auto; display:block; background:#fff}
+  .cap{margin:22px 0 0; font-size:14px; color:#4b5563; text-align:center; line-height:1.8; max-width:420px}
+  .tip{
+    margin:26px auto 0; max-width:430px; background:#fff; border:1px solid #e3e6ea; border-radius:16px;
+    padding:18px 20px; font-size:14px; line-height:1.85; color:#374151;
+  }
+  .tip b{color:#111827}
+  @media print{
+    @page{size:A4; margin:18mm}
+    .bar,.tip,.cap{display:none !important}
+    html,body{background:#fff}
+    .sheet{padding:0}
+    .marker{width:120mm}
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <p>اطبع الصفحة دي، أو سيبها مفتوحة على لابتوب/تابلت جنبك.</p>
+  <button onclick="window.print()">اطبع</button>
+  <a href="./">رجوع للديمو</a>
+</div>
+
+<div class="sheet">
+  <img class="marker" src="assets/img/hiro.png" alt="علامة هيرو">
+  <p class="cap">دي العلامة اللي الكاميرا بتتعرف عليها.</p>
+  <div class="tip">
+    <b>عشان تطلع أحسن نتيجة:</b><br>
+    سيب مساحة بيضاء حوالي العلامة (متقصّهاش على الحدود).<br>
+    خليها مسطحة ومضوء عليها كويس، ومن غير لمعة أو انعكاس.<br>
+    لو بتفتحها على شاشة، خلي سطوع الشاشة عالي وميّل الشاشة شوية عن النور المباشر.
+  </div>
+</div>
+</body>
+</html>
