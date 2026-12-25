@@ -82,14 +82,14 @@
     c.width = s; c.height = s;
     var g = c.getContext('2d');
     var rg = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
-    rg.addColorStop(0.00, 'rgba(0,0,0,0.55)');
-    rg.addColorStop(0.45, 'rgba(0,0,0,0.26)');
+    rg.addColorStop(0.00, 'rgba(0,0,0,0.45)');
+    rg.addColorStop(0.45, 'rgba(0,0,0,0.20)');
     rg.addColorStop(1.00, 'rgba(0,0,0,0.00)');
     g.fillStyle = rg;
     g.fillRect(0, 0, s, s);
     var tex = new THREE.CanvasTexture(c);
     var mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false });
-    var mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.0), mat);
+    var mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.9), mat);
     mesh.rotation.x = -Math.PI / 2;
     mesh.position.y = 0.001;
     markerRoot.add(mesh);
@@ -117,7 +117,7 @@
                phones; a plain translucent material looks the same in AR */
             m.transmission = 0;
             m.transparent = true;
-            m.opacity = 0.42;
+            m.opacity = 0.30;
             m.roughness = Math.min(m.roughness === undefined ? 0.1 : m.roughness, 0.15);
             m.depthWrite = false;
           }

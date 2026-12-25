@@ -85,7 +85,7 @@
       for(var i=0;i<mats.length;i++){
         var m=mats[i];
         if(m.transmission&&m.transmission>0){
-          m.transmission=0; m.transparent=true; m.opacity=0.42;
+          m.transmission=0; m.transparent=true; m.opacity=0.30;
           m.roughness=Math.min(m.roughness===undefined?0.1:m.roughness,0.15); m.depthWrite=false;
         }
         m.envMapIntensity=1.0; m.needsUpdate=true;
